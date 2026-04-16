@@ -1,0 +1,1921 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Projeto de Vida (AEE) — Aula 8 Premium • Estratégias para aprender melhor</title>
+
+<style>
+/* =========================================================
+   0) TEMA PREMIUM (padrão Aulas 3–7)
+========================================================= */
+:root{
+  --paper:#f3f4df;
+  --ink:#111;
+
+  --violet:#8e44ad;
+  --violet2:#b36cff;
+
+  --blue:#3aa0e6;
+  --blue2:#64d2ff;
+
+  --green:#2ecc71;
+  --green2:#7CFFB2;
+
+  --orange:#f39c12;
+  --orange2:#ffd08a;
+
+  --red:#e74c3c;
+  --red2:#ff8b7f;
+
+  --shadow: rgba(0,0,0,.16);
+}
+
+*{ box-sizing:border-box; }
+
+body{
+  margin:0;
+  background:#e5e7eb;
+  font-family: Arial, Helvetica, sans-serif;
+  padding:10px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  overflow-x:auto;
+}
+
+.wrap{
+  display:none;
+  flex-direction:column;
+  gap:14px;
+  padding-bottom:18px;
+}
+
+.page{
+  width:297mm;
+  height:380mm;
+  background: var(--paper);
+  position:relative;
+  overflow:hidden;
+  box-shadow: 0 10px 30px var(--shadow);
+  border-radius: 10px;
+}
+
+.content{
+  position:absolute;
+  left:18mm;
+  right:18mm;
+  top:16mm;
+  bottom:18mm;
+}
+
+/* FUNDO DECOR (leve, premium) */
+.content::before{
+  content:"";
+  position:absolute;
+  inset:-20px;
+  background:
+    radial-gradient(circle at 15% 15%, rgba(142,68,173,.14), transparent 40%),
+    radial-gradient(circle at 85% 20%, rgba(58,160,230,.14), transparent 45%),
+    radial-gradient(circle at 20% 85%, rgba(46,204,113,.12), transparent 40%),
+    radial-gradient(circle at 85% 80%, rgba(243,156,18,.12), transparent 50%);
+  z-index:0;
+  pointer-events:none;
+}
+.content > *{ position:relative; z-index:1; }
+
+/* CABEÇALHO */
+.header{
+  display:grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items:center;
+  gap:10px;
+}
+.bncc{
+  font-weight:900;
+  font-size:10pt;
+  text-align:right;
+  color:#1b1b1b;
+}
+.centerTitle{
+  font-weight:900;
+  letter-spacing:.7px;
+  text-transform:uppercase;
+  font-size:11pt;
+  text-align:center;
+  color: var(--violet);
+}
+.bars{
+  margin-top:6px;
+  display:grid;
+  grid-template-columns:1fr 10px 1fr;
+  gap:10px;
+}
+.bar{
+  height:6px;
+  border-radius:999px;
+  background: linear-gradient(90deg, var(--violet), var(--blue));
+}
+.bar.alt{
+  background: linear-gradient(90deg, var(--orange), var(--green));
+}
+
+/* BANNER */
+.banner{
+  margin-top:10px;
+  border-radius:16px;
+  padding:12px 14px;
+  border: 2px solid rgba(0,0,0,.12);
+  background: linear-gradient(90deg, rgba(142,68,173,.14), rgba(58,160,230,.14));
+}
+.bannerTitle{
+  font-weight:900;
+  font-size:14pt;
+  color:#2b0b3b;
+  margin:0;
+}
+.bannerSub{
+  margin:6px 0 0 0;
+  font-size:10.5pt;
+  line-height:1.25;
+  color:#222;
+}
+.badgeRow{
+  margin-top:8px;
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.badge{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:6px 10px;
+  border-radius:999px;
+  background:#fff;
+  border: 2px dashed rgba(0,0,0,.2);
+  font-weight:900;
+  font-size:9.2pt;
+}
+
+/* COLUNAS / CARDS */
+.cols{
+  margin-top:10px;
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap:10px;
+}
+
+.card{
+  background:#fff;
+  border-radius:16px;
+  padding:10px;
+  border: 2px solid rgba(0,0,0,.12);
+  box-shadow: 0 6px 18px rgba(0,0,0,.06);
+  position:relative;
+  overflow:hidden;
+}
+.card::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  opacity:.10;
+  pointer-events:none;
+}
+.card.green::before{ background: linear-gradient(120deg, var(--green), var(--green2)); }
+.card.orange::before{ background: linear-gradient(120deg, var(--orange), var(--orange2)); }
+.card.blue::before{ background: linear-gradient(120deg, var(--blue), var(--blue2)); }
+.card.violet::before{ background: linear-gradient(120deg, var(--violet), var(--violet2)); }
+.card.red::before{ background: linear-gradient(120deg, var(--red), var(--red2)); }
+
+.cardTitle{
+  margin:0 0 6px 0;
+  text-align:center;
+  font-weight:900;
+  font-size:11pt;
+  color:#2b0b3b;
+}
+.hint{
+  margin:0 0 8px 0;
+  text-align:center;
+  font-size:9.6pt;
+  line-height:1.25;
+  color:#1f1f1f;
+}
+.small{ font-size:9.2pt; color:#222; }
+
+.warn{
+  display:none;
+  background:#fff3e0;
+  border:2px solid rgba(243,156,18,.6);
+  border-radius:12px;
+  padding:8px 10px;
+  font-size:9.2pt;
+  line-height:1.25;
+  margin-top:8px;
+}
+.okBadge{
+  display:none;
+  padding:4px 10px;
+  border-radius:999px;
+  font-weight:900;
+  font-size:9pt;
+  background:#eafff1;
+  border:2px solid rgba(46,204,113,.6);
+}
+
+/* BOTÕES */
+.controls{
+  margin-top:8px;
+  display:flex;
+  gap:8px;
+  justify-content:center;
+  flex-wrap:wrap;
+}
+.ctrlBtn{
+  border:2px solid rgba(0,0,0,.55);
+  background:#fff;
+  border-radius:12px;
+  padding:7px 10px;
+  cursor:pointer;
+  font-weight:900;
+  font-size:9.5pt;
+}
+.ctrlBtn:hover{ transform: translateY(-1px); }
+.ctrlBtn:disabled{ opacity:.5; cursor:not-allowed; transform:none; }
+
+/* TOP BAR */
+.topBar{
+  width:min(297mm,96vw);
+  border-radius:16px;
+  padding:10px;
+  background:#fff;
+  border:2px solid rgba(0,0,0,.12);
+  box-shadow:0 6px 18px rgba(0,0,0,.06);
+}
+.row{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+}
+.pill{
+  display:inline-flex;
+  gap:6px;
+  align-items:center;
+  padding:6px 10px;
+  border-radius:999px;
+  border:2px dashed rgba(0,0,0,.18);
+  background:#fafafa;
+  font-weight:900;
+  font-size:9pt;
+}
+.progressBar{
+  width:220px;
+  height:12px;
+  border-radius:999px;
+  background:#eee;
+  border:1px solid rgba(0,0,0,.12);
+  overflow:hidden;
+}
+.progressFill{
+  height:100%;
+  width:0%;
+  background: linear-gradient(90deg, var(--green), var(--blue));
+}
+
+/* COMPONENTES NOVOS AULA 8 */
+textarea, input[type="text"], select{
+  width:100%;
+  border:2px solid rgba(0,0,0,.22);
+  border-radius:12px;
+  padding:9px 10px;
+  font-size:10pt;
+  outline:none;
+  background:#fff;
+}
+textarea{ min-height:66px; resize:vertical; }
+
+/* flashcards */
+.flashRow{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+.flashBtn{
+  border:2px solid rgba(0,0,0,.35);
+  background:#fff;
+  border-radius:999px;
+  padding:6px 10px;
+  font-weight:900;
+  font-size:9pt;
+  cursor:pointer;
+}
+.flashBtn.on{
+  border-color: rgba(142,68,173,.85);
+  box-shadow: 0 0 0 3px rgba(142,68,173,.18) inset;
+}
+.flashCard{
+  margin-top:8px;
+  border-radius:14px;
+  border:2px solid rgba(0,0,0,.12);
+  background:#fff;
+  padding:10px;
+  text-align:center;
+}
+.flashQ{
+  font-weight:900;
+  font-size:11pt;
+  margin-bottom:6px;
+}
+.flashA{
+  display:none;
+  margin-top:6px;
+  padding:8px;
+  border-radius:12px;
+  border:2px dashed rgba(0,0,0,.18);
+  background:#fafafa;
+  font-weight:900;
+}
+
+/* hábitos (toggle pills) */
+.pillGrid{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+.habitPill{
+  border:2px solid rgba(0,0,0,.25);
+  border-radius:999px;
+  padding:7px 10px;
+  font-weight:900;
+  font-size:9pt;
+  background:#fff;
+  cursor:pointer;
+}
+.habitPill.on{
+  border-color: rgba(46,204,113,.85);
+  box-shadow: 0 0 0 3px rgba(46,204,113,.18) inset;
+}
+
+/* mini-simulação (botões) */
+.simBox{
+  border-radius:14px;
+  border:2px solid rgba(0,0,0,.12);
+  background:#fff;
+  padding:10px;
+}
+.choiceBtns{ display:flex; gap:8px; flex-wrap:wrap; justify-content:center; }
+.pickBtn{
+  border:2px solid rgba(0,0,0,.35);
+  background:#fff;
+  border-radius:999px;
+  padding:6px 10px;
+  font-weight:900;
+  font-size:9pt;
+  cursor:pointer;
+}
+.pickBtn.on{
+  border-color: rgba(58,160,230,.85);
+  box-shadow: 0 0 0 3px rgba(58,160,230,.18) inset;
+}
+.simRes{
+  margin-top:8px;
+  font-weight:900;
+  font-size:9.4pt;
+  text-align:center;
+}
+
+/* checklist visual */
+.checkGrid{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap:8px;
+}
+.checkItem{
+  display:flex;
+  gap:8px;
+  align-items:flex-start;
+  border-radius:12px;
+  border:2px solid rgba(0,0,0,.10);
+  background:#fff;
+  padding:8px;
+}
+.checkItem input{ margin-top:2px; }
+
+/* OVERLAYS */
+.overlay{
+  position:fixed; inset:0;
+  background: rgba(0,0,0,.55);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:14px;
+  z-index:9999;
+}
+.modal{
+  width:min(780px, 96vw);
+  background:#fff;
+  border-radius:18px;
+  padding:14px;
+  box-shadow: 0 18px 50px rgba(0,0,0,.35);
+  border:2px solid rgba(0,0,0,.12);
+}
+.modal h2{ margin:0 0 8px 0; font-size:17pt; }
+.modal .sub{ margin:0 0 12px 0; font-size:10.5pt; line-height:1.25; color:#222; }
+.formGrid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+@media (max-width:720px){ .formGrid{ grid-template-columns:1fr; } }
+.modalActions{
+  margin-top:12px;
+  display:flex;
+  gap:10px;
+  justify-content:flex-end;
+  flex-wrap:wrap;
+}
+.bigBtn{
+  border:2px solid rgba(0,0,0,.6);
+  background:#fff;
+  border-radius:12px;
+  padding:10px 12px;
+  cursor:pointer;
+  font-weight:900;
+}
+.bigBtn.primary{
+  background: linear-gradient(90deg, rgba(142,68,173,.14), rgba(58,160,230,.14));
+  border-color: rgba(142,68,173,.55);
+}
+.bigBtn:disabled{ opacity:.5; cursor:not-allowed; }
+
+#certOverlay{ display:none; }
+#certCard{
+  width:min(920px, 96vw);
+  background:#fff;
+  border-radius:18px;
+  padding:14px;
+  box-shadow: 0 18px 50px rgba(0,0,0,.35);
+}
+#certInner{
+  border:3px solid rgba(142,68,173,.55);
+  border-radius:16px;
+  padding:16px;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(58,160,230,.18), transparent 40%),
+    radial-gradient(circle at 80% 80%, rgba(46,204,113,.14), transparent 45%),
+    linear-gradient(180deg, #fbf7ff, #ffffff);
+}
+#certTitle{
+  text-align:center;
+  font-weight:900;
+  font-size:22pt;
+  color:#4a148c;
+}
+#certSub{
+  margin-top:6px;
+  text-align:center;
+  font-weight:900;
+  font-size:11.5pt;
+  color:#111;
+}
+#certName{ margin-top:12px; text-align:center; font-size:12pt; }
+#certMeta{
+  margin-top:10px;
+  text-align:center;
+  font-size:10.5pt;
+  color:#222;
+  line-height:1.35;
+}
+#certStamp{
+  margin-top:14px;
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  align-items:flex-end;
+  flex-wrap:wrap;
+}
+.sig{
+  width:320px;
+  border-top:2px solid rgba(0,0,0,.55);
+  padding-top:6px;
+  font-size:10pt;
+  text-align:center;
+}
+#certBtns{
+  margin-top:14px;
+  display:flex;
+  justify-content:flex-end;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.certBtn{
+  border:2px solid rgba(0,0,0,.6);
+  background:#fff;
+  border-radius:12px;
+  padding:10px 12px;
+  cursor:pointer;
+  font-weight:900;
+}
+
+
+/* MINIGAME NAVE */
+#gameCanvas{
+  display:block;
+  width:100%;
+  max-width:520px;
+  height:auto;
+  margin:10px auto;
+  border:2px solid rgba(0,0,0,.65);
+  border-radius:14px;
+  background: linear-gradient(180deg, #08111f 0%, #101c37 55%, #18294b 100%);
+  box-shadow: inset 0 0 18px rgba(255,255,255,.08), 0 8px 20px rgba(0,0,0,.18);
+  touch-action:none;
+}
+.gameHud{
+  display:grid;
+  grid-template-columns:repeat(4, minmax(0,1fr));
+  gap:8px;
+  margin-top:8px;
+}
+.gameStat{
+  background:#fff;
+  border:2px dashed rgba(0,0,0,.16);
+  border-radius:14px;
+  padding:8px 6px;
+  text-align:center;
+  font-weight:900;
+  font-size:9.3pt;
+}
+#gameStatus{
+  margin-top:8px;
+  text-align:center;
+  font-weight:900;
+  font-size:9.5pt;
+  color:#2b0b3b;
+}
+.gameMobilePad{
+  margin-top:10px;
+  display:grid;
+  grid-template-columns:1fr auto 1fr;
+  gap:8px;
+  align-items:center;
+}
+.gamePadLeft,
+.gamePadRight{
+  display:flex;
+  justify-content:center;
+}
+.gamePadCenter{
+  display:flex;
+  justify-content:center;
+}
+.gameTouchBtn{
+  min-width:74px;
+  min-height:52px;
+  border:2px solid rgba(0,0,0,.55);
+  border-radius:16px;
+  background:linear-gradient(180deg,#ffffff,#f0f4ff);
+  box-shadow:0 4px 10px rgba(0,0,0,.10);
+  font-weight:900;
+  font-size:11pt;
+  cursor:pointer;
+  user-select:none;
+  -webkit-user-select:none;
+  touch-action:manipulation;
+}
+.gameTouchBtn.shoot{
+  min-width:110px;
+  background:linear-gradient(180deg,#fff7e8,#ffe0a6);
+}
+.gameLegend{
+  margin-top:8px;
+  text-align:center;
+  font-size:9pt;
+  color:#333;
+}
+@media screen and (max-width:900px){
+  body{
+    padding:6px;
+    align-items:stretch;
+    overflow-x:hidden;
+  }
+  .topBar,
+  .wrap{
+    width:100%;
+  }
+  .page{
+    width:100%;
+    height:auto;
+    min-height:auto;
+  }
+  .content{
+    position:relative;
+    left:auto;
+    right:auto;
+    top:auto;
+    bottom:auto;
+    padding:14px;
+  }
+  .cols{
+    grid-template-columns:1fr;
+  }
+  .header{
+    grid-template-columns:1fr;
+  }
+  .bncc,
+  .centerTitle{
+    text-align:center;
+  }
+  .bars{
+    grid-template-columns:1fr 1fr;
+  }
+}
+@media (max-width:720px){
+  .gameHud{ grid-template-columns:1fr 1fr; }
+  .gameMobilePad{ grid-template-columns:1fr 1fr 1fr; }
+  .gameTouchBtn{ min-width:0; width:100%; }
+}
+/* =========================================================
+   ♿ MODO BAIXA VISÃO + ANTI-CORTE UNIVERSAL
+   Funciona em: iPhone, Android, Tablet, Desktop
+========================================================= */
+
+/* Nunca esconder overflow */
+html, body{
+  max-width:100%;
+  overflow-x:auto;
+  overflow-y:auto;
+}
+
+/* Imagens nunca estouram */
+img, video, iframe, canvas{
+  max-width:100%;
+  height:auto;
+}
+
+/* ---------- RESPONSIVO AUTOMÁTICO (CELULAR) ---------- */
+@media (max-width: 1024px){
+
+  body{
+    padding:10px;
+  }
+
+  .page{
+    width:min(297mm, 98vw);
+    max-width:98vw;
+    height:auto;            /* nunca corta embaixo */
+    min-height:unset;
+    overflow:visible;       /* nunca corta lateral */
+  }
+
+  .content{
+    position:relative !important;
+    left:auto !important;
+    right:auto !important;
+    top:auto !important;
+    bottom:auto !important;
+    padding:14px;
+  }
+
+  /* Se tiver grid 2 colunas */
+  .cols{
+    grid-template-columns:1fr !important;
+  }
+}
+
+/* ---------- BAIXA VISÃO ---------- */
+body.lowVision{
+  font-size:140%;
+  overflow-x:auto;
+  overflow-y:auto;
+}
+
+body.lowVision .page{
+  width:min(297mm, 98vw);
+  max-width:98vw;
+  height:auto;
+  overflow:visible;
+}
+
+body.lowVision .content{
+  position:relative !important;
+  left:auto !important;
+  right:auto !important;
+  top:auto !important;
+  bottom:auto !important;
+  padding:16px;
+}
+
+body.lowVision .cols{
+  grid-template-columns:1fr !important;
+}
+
+/* Botões maiores */
+body.lowVision button{
+  font-size:1.1em;
+  padding:12px 16px;
+}
+
+/* Inputs maiores */
+body.lowVision input,
+body.lowVision textarea{
+  font-size:1.1em;
+  padding:10px;
+}
+</style>
+</head>
+
+<body>
+<div style="
+  position:fixed;
+  bottom:15px;
+  right:15px;
+  z-index:999999;
+">
+  <button onclick="toggleLowVision()"
+    style="
+      padding:12px 16px;
+      border-radius:14px;
+      border:none;
+      font-weight:bold;
+      background:#111;
+      color:white;
+      cursor:pointer;">
+    👁️ Baixa Visão
+  </button>
+</div>
+<!-- =========================================================
+     ENTRADA
+========================================================= -->
+<div class="overlay" id="startOverlay">
+  <div class="modal">
+    <h2>📚 Projeto de Vida (AEE) — Aula 8 Premium</h2>
+    <p class="sub">
+      Tema: <b>Estratégias para aprender melhor</b> • Duração: <b>45 min</b><br>
+      ✅ Hoje você vai descobrir jeitos simples de estudar e aprender mais rápido — sem vergonha e sem prova.
+    </p>
+
+    <div class="formGrid">
+      <div>
+        <div class="small"><b>Nome do aluno(a)</b></div>
+        <input id="inName" type="text" placeholder="Ex.: Maria Silva" />
+      </div>
+      <div>
+        <div class="small"><b>Turma</b></div>
+        <input id="inClass" type="text" placeholder="Ex.: 2ª Série A" />
+      </div>
+      <div style="grid-column:1/-1;">
+        <div class="small"><b>Escola</b></div>
+        <input id="inSchool" type="text" placeholder="Ex.: Escola Estadual ___" />
+      </div>
+    </div>
+
+    <div class="modalActions">
+      <button class="bigBtn" onclick="demoFill()">Preencher exemplo</button>
+      <button class="bigBtn primary" id="btnEnter" onclick="enterLesson()" disabled>Entrar na aula</button>
+    </div>
+  </div>
+</div>
+
+<div class="wrap" id="wrap">
+
+  <!-- TOP BAR -->
+  <div class="topBar">
+    <div class="row">
+      <div class="row" style="justify-content:flex-start;">
+        <span class="pill">👤 Aluno: <span id="uiName">—</span></span>
+        <span class="pill">🏫 Turma: <span id="uiClass">—</span></span>
+        <span class="pill">📍 Escola: <span id="uiSchool">—</span></span>
+      </div>
+      <div class="row" style="justify-content:flex-end;">
+        <span class="pill">📈 Progresso: <b><span id="uiProg">0%</span></b></span>
+        <div class="progressBar"><div class="progressFill" id="progFill"></div></div>
+        <button class="ctrlBtn" onclick="speakPT(narrations.global)">🔊 Narrador</button>
+        <button class="ctrlBtn" id="btnCert" onclick="openCert()" disabled>🏅 Certificado</button>
+      </div>
+    </div>
+    <div class="small" style="margin-top:6px; text-align:center;">
+      Faça as atividades e clique em <b>✅ Conferir</b> para liberar o <b>OK</b>.
+    </div>
+  </div>
+
+  <!-- =====================================================
+       PÁGINA 1 — A1, A2
+  ====================================================== -->
+  <section class="page" aria-label="Página 1">
+    <div class="content">
+      <div class="header">
+        <div></div>
+        <div class="centerTitle">PROJETO DE VIDA (AEE) • AULA 8 • PÁGINA 1</div>
+        <div class="bncc">BNCC: CG1, CG6</div>
+      </div>
+      <div class="bars"><div class="bar"></div><div></div><div class="bar alt"></div></div>
+
+      <div class="banner">
+        <h3 class="bannerTitle">🧠 Aprender melhor: o segredo é estratégia</h3>
+        <p class="bannerSub">
+          Muita gente acha que “não aprende”, mas na verdade só não descobriu um jeito bom de estudar.
+          Hoje você vai testar estratégias simples: <b>revisão curta</b>, <b>explicar com suas palavras</b>, <b>prática</b> e <b>pausas</b>.
+        </p>
+        <div class="badgeRow">
+          <span class="badge">⏱️ Pouco tempo</span>
+          <span class="badge">🧩 Passos pequenos</span>
+          <span class="badge">✅ Constância</span>
+        </div>
+      </div>
+
+      <div class="cols">
+
+        <!-- A1 -->
+        <div class="card violet">
+          <h4 class="cardTitle">🎯 Atividade 1 — Meu “modo de aprender” (sem exposição)</h4>
+          <p class="hint">
+            Marque <b>4</b> coisas que mais te ajudam a aprender. Depois escreva 1 frase.
+          </p>
+
+          <div class="checkGrid" id="learnChecks"></div>
+
+          <div class="small" style="margin-top:8px;"><b>Minha frase:</b></div>
+          <input id="a1line" type="text" placeholder="Ex.: Eu aprendo melhor quando eu pratico e faço resumo curto." />
+
+          <div class="controls">
+            <button class="ctrlBtn" onclick="speakPT(narrations.a1)">🔊 Ouvir</button>
+            <button class="ctrlBtn" onclick="checkA1()">✅ Conferir</button>
+            <span class="okBadge" id="a1ok">OK — concluído</span>
+          </div>
+
+          <div class="warn" id="a1msg">Para concluir: marque <b>4</b> itens e escreva a frase.</div>
+        </div>
+
+        <!-- A2 -->
+        <div class="card green">
+          <h4 class="cardTitle">🧠 Atividade 2 — Flashcards (pergunta e resposta)</h4>
+          <p class="hint">
+            Escolha um cartão e clique em <b>Mostrar resposta</b>. Depois escreva um flashcard seu.
+          </p>
+
+          <div class="flashRow" id="flashBtns"></div>
+
+          <div class="flashCard">
+            <div class="flashQ" id="flashQ">Escolha um flashcard acima 👆</div>
+            <button class="ctrlBtn" onclick="toggleFlash()">👀 Mostrar/ocultar resposta</button>
+            <div class="flashA" id="flashA">—</div>
+          </div>
+
+          <div class="small" style="margin-top:8px;"><b>Meu flashcard:</b></div>
+          <input id="myQ" type="text" placeholder="Pergunta (ex.: O que é revisão?)" />
+          <div style="height:6px;"></div>
+          <input id="myA" type="text" placeholder="Resposta (ex.: olhar de novo em poucos minutos)" />
+
+          <div class="controls">
+            <button class="ctrlBtn" onclick="speakPT(narrations.a2)">🔊 Ouvir</button>
+            <button class="ctrlBtn" onclick="checkA2()">✅ Conferir</button>
+            <span class="okBadge" id="a2ok">OK — concluído</span>
+          </div>
+
+          <div class="warn" id="a2msg">Para concluir: escolha 1 flashcard e escreva um flashcard seu.</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       PÁGINA 2 — A3, A4, A5, A6
+  ====================================================== -->
+  <section class="page" aria-label="Página 2">
+    <div class="content">
+      <div class="header">
+        <div></div>
+        <div class="centerTitle">PROJETO DE VIDA (AEE) • AULA 8 • PÁGINA 2</div>
+        <div class="bncc">BNCC: CG8, CG10</div>
+      </div>
+      <div class="bars"><div class="bar alt"></div><div></div><div class="bar"></div></div>
+
+      <div class="banner" style="background: linear-gradient(90deg, rgba(46,204,113,.12), rgba(243,156,18,.14));">
+        <h3 class="bannerTitle">🛠️ Estratégias que funcionam (sem complicar)</h3>
+        <p class="bannerSub">
+          Estratégia boa é a que dá pra fazer no mundo real. Aqui você vai montar um “kit de estudo” simples:
+          tempo curto + pausa + prática + revisão.
+        </p>
+        <div class="badgeRow">
+          <span class="badge">🧱 Passos</span>
+          <span class="badge">🔁 Revisão</span>
+          <span class="badge">📌 Organização</span>
+        </div>
+      </div>
+
+      <div class="cols">
+
+        <!-- A3 -->
+        <div class="card orange">
+          <h4 class="cardTitle">⏱️ Atividade 3 — Meu ciclo 25–5 (Pomodoro fácil)</h4>
+          <p class="hint">
+            Monte um ciclo de estudo curto: <b>tempo</b>, <b>pausa</b>, <b>o que fazer</b>.
+          </p>
+
+          <select id="tStudy">
+            <option value="">Tempo de estudo…</option>
+            <option>10 min</option>
+            <option>15 min</option>
+            <option>20 min</option>
+            <option>25 min</option>
+          </select>
+          <div style="height:6px;"></div>
+          <select id="tBreak">
+            <option value="">Tempo de pausa…</option>
+            <option>2 min</option>
+            <option>3 min</option>
+            <option>5 min</option>
+          </select>
+
+          <div class="small" style="margin-top:8px;"><b>O que eu faço nesse tempo?</b></div>
+          <input id="pomTask" type="text" placeholder="Ex.: ler + sublinhar + 3 perguntas." />
+
+          <div class="controls">
+            <button class="ctrlBtn" onclick="speakPT(narrations.a3)">🔊 Ouvir</button>
+            <button class="ctrlBtn" onclick="checkA3()">✅ Conferir</button>
+            <span class="okBadge" id="a3ok">OK — concluído</span>
+          </div>
+
+          <div class="warn" id="a3msg">Para concluir: escolha tempo de estudo, pausa e escreva a tarefa.</div>
+        </div>
+
+        <!-- A4 -->
+        <div class="card blue">
+          <h4 class="cardTitle">🧪 Atividade 4 — Simulação: “Eu travo na prova”</h4>
+          <p class="hint">
+            Escolha o que você faria primeiro. (Sem certo/errado: é treino)
+          </p>
+
+          <div class="simBox" data-sim="0">
+            <div class="small"><b>Você ficou nervoso e travou.</b> O que faz primeiro?</div>
+            <div class="choiceBtns" style="margin-top:8px;">
+              <button class="pickBtn" onclick="pickSim(this,0)">Respirar 10s e ler a questão devagar</button>
+              <button class="pickBtn" onclick="pickSim(this,0)">Entregar em branco</button>
+              <button class="pickBtn" onclick="pickSim(this,0)">Pular e voltar depois</button>
+            </div>
+            <div class="simRes" id="simRes0"></div>
+          </div>
+
+          <div class="controls">
+            <button class="ctrlBtn" onclick="speakPT(narrations.a4)">🔊 Ouvir</button>
+            <button class="ctrlBtn" onclick="checkA4()">✅ Conferir</button>
+            <span class="okBadge" id="a4ok">OK — concluído</span>
+          </div>
+
+          <div class="warn" id="a4msg">Para concluir: escolha uma opção na simulação.</div>
+        </div>
+
+      </div>
+
+      <div class="cols" style="margin-top:10px;">
+
+        <!-- A5 -->
+        <div class="card green">
+          <h4 class="cardTitle">🧩 Atividade 5 — Explicar com minhas palavras (mágica real)</h4>
+          <p class="hint">
+            Pegue um conteúdo e explique bem simples, como se fosse para um colega.
+          </p>
+
+          <div class="small"><b>Assunto:</b></div>
+          <input id="teachTopic" type="text" placeholder="Ex.: Revolução Industrial / Equação / Biologia..." />
+
+          <div class="small" style="margin-top:8px;"><b>Minha explicação simples (2–4 linhas):</b></div>
+          <textarea id="teachText" placeholder="Escreva com suas palavras, sem se preocupar com “texto bonito”"></textarea>
+
+          <div class="controls">
+            <button class="ctrlBtn" onclick="speakPT(narrations.a5)">🔊 Ouvir</button>
+            <button class="ctrlBtn" onclick="checkA5()">✅ Conferir</button>
+            <span class="okBadge" id="a5ok">OK — concluído</span>
+          </div>
+
+          <div class="warn" id="a5msg">Para concluir: escreva o assunto e a explicação (pode ser simples).</div>
+        </div>
+
+        <!-- A6 -->
+        <div class="card red">
+          <h4 class="cardTitle">🧠 Atividade 6 — Erros comuns e como evitar</h4>
+          <p class="hint">
+            Escolha 2 erros que mais acontecem e escreva como você vai evitar.
+          </p>
+
+          <select id="err1">
+            <option value="">Erro 1…</option>
+            <option>Estudar só na véspera</option>
+            <option>Mexer no celular toda hora</option>
+            <option>Copiar sem entender</option>
+            <option>Não revisar</option>
+            <option>Desistir rápido</option>
+          </select>
+          <input id="fix1" type="text" placeholder="Como evitar? Ex.: 15 min por dia." />
+
+          <div style="height:8px;"></div>
+
+          <select id="err2">
+            <option value="">Erro 2…</option>
+            <option>Estudar só na véspera</option>
+            <option>Mexer no celular toda hora</option>
+            <option>Copiar sem entender</option>
+            <option>Não revisar</option>
+            <option>Desistir rápido</option>
+          </select>
+          <input id="fix2" type="text" placeholder="Como evitar? Ex.: deixar celular longe." />
+
+          <div class="controls">
+            <button class="ctrlBtn" onclick="speakPT(narrations.a6)">🔊 Ouvir</button>
+            <button class="ctrlBtn" onclick="checkA6()">✅ Conferir</button>
+            <span class="okBadge" id="a6ok">OK — concluído</span>
+          </div>
+
+          <div class="warn" id="a6msg">Para concluir: escolha 2 erros e escreva 2 soluções.</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       PÁGINA 3 — A7, A8 + CERTIFICADO
+  ====================================================== -->
+  <section class="page" aria-label="Página 3">
+    <div class="content">
+      <div class="header">
+        <div></div>
+        <div class="centerTitle">PROJETO DE VIDA (AEE) • AULA 8 • PÁGINA 3</div>
+        <div class="bncc">BNCC: CG2, EMIFCG10</div>
+      </div>
+      <div class="bars"><div class="bar"></div><div></div><div class="bar alt"></div></div>
+
+      <div class="banner" style="background: linear-gradient(90deg, rgba(243,156,18,.12), rgba(58,160,230,.12));">
+        <h3 class="bannerTitle">🏁 Fechamento: meu kit de estudo real</h3>
+        <p class="bannerSub">
+          Agora você vai montar um plano simples: hábito + revisão + organização.
+          Quando tudo estiver com <b>OK</b>, o certificado premium libera. 🏅
+        </p>
+        <div class="badgeRow">
+          <span class="badge">📌 Hábito</span>
+          <span class="badge">🔁 Revisão</span>
+          <span class="badge">✅ Plano</span>
+        </div>
+      </div>
+
+      <div class="cols">
+
+        <!-- A7 -->
+        <div class="card green">
+          <h4 class="cardTitle">📌 Atividade 7 — Meu hábito de estudo (pílulas)</h4>
+          <p class="hint">
+            Clique em <b>3 hábitos</b> que você topa fazer esta semana e escreva 1 frase.
+          </p>
+
+          <div class="pillGrid" id="habitGrid"></div>
+
+          <div class="small" style="margin-top:8px;"><b>Minha frase:</b></div>
+          <input id="habitLine" type="text" placeholder="Ex.: Vou estudar 15 min por dia e revisar com flashcards." />
+
+          <div class="controls">
+            <button class="ctrlBtn" onclick="speakPT(narrations.a7)">🔊 Ouvir</button>
+            <button class="ctrlBtn" onclick="checkA7()">✅ Conferir</button>
+            <span class="okBadge" id="a7ok">OK — concluído</span>
+          </div>
+
+          <div class="warn" id="a7msg">Para concluir: selecione <b>3 hábitos</b> e escreva a frase.</div>
+        </div>
+
+        <!-- A8 + Cert -->
+        <div class="card blue">
+          <h4 class="cardTitle">✅ Atividade 8 — Meu plano de 7 dias (mini)</h4>
+          <p class="hint">
+            Monte um plano simples (curto e real). Depois o certificado libera.
+          </p>
+
+          <div class="small"><b>Dia/horário:</b></div>
+          <input id="pDay" type="text" placeholder="Ex.: seg–sex 19:00 / terça e quinta 18:30" />
+
+          <div class="small" style="margin-top:8px;"><b>Como vou estudar:</b></div>
+          <input id="pHow" type="text" placeholder="Ex.: 15min leitura + 5min resumo + flashcards." />
+
+          <div class="small" style="margin-top:8px;"><b>Como vou revisar:</b></div>
+          <input id="pRev" type="text" placeholder="Ex.: revisar em 24h e em 7 dias." />
+
+          <div class="controls">
+            <button class="ctrlBtn" onclick="speakPT(narrations.a8)">🔊 Ouvir</button>
+            <button class="ctrlBtn" onclick="checkA8()">✅ Conferir</button>
+            <span class="okBadge" id="a8ok">OK — concluído</span>
+          </div>
+
+          <div class="warn" id="a8msg">Para concluir: preencha os 3 campos do plano.</div>
+
+          <div class="warn" id="certHint" style="display:block; margin-top:10px;">
+            🔒 Certificado bloqueado: conclua A1–A8.
+          </div>
+
+          <div class="controls" style="margin-top:10px;">
+            <button class="ctrlBtn" onclick="scrollToTop()">⬆️ Voltar</button>
+            <button class="ctrlBtn" id="btnCert2" onclick="openCert()" disabled>🏅 Abrir certificado</button>
+            <button class="ctrlBtn" onclick="speakPT('Parabéns! Você montou estratégias reais para aprender melhor. Continue com passos pequenos todos os dias.')">🔊 Mensagem</button>
+          </div>
+        </div>
+
+        <!-- A9 MINIGAME NAVE -->
+        <div class="card violet">
+          <h4 class="cardTitle">🚀 Atividade 9 — Minigame Final Falange</h4>
+          <p class="hint">
+            Palavras <b>positivas e negativas</b> descem com a <b>mesma cor</b>. Acerte as positivas para ganhar pontos e evite as negativas, porque elas tiram pontos.<br>
+            Mova com <b>←</b> e <b>→</b>, atire com <b>ESPAÇO</b> ou use os botões da tela no celular. Meta: <b>50 pontos</b>.
+          </p>
+
+          <canvas id="gameCanvas" width="420" height="300" aria-label="Minigame de nave premium"></canvas>
+
+          <div class="gameHud">
+            <div class="gameStat">⭐ Pontos<br><span id="gameScore">0</span></div>
+            <div class="gameStat">🎯 Meta<br><span id="gameTarget">50</span></div>
+            <div class="gameStat">❤️ Erros<br><span id="gameMisses">0/3</span></div>
+            <div class="gameStat">🔥 Combo<br><span id="gameCombo">0</span></div>
+          </div>
+
+          <div id="gameStatus">Pronto para jogar.</div>
+
+          <div class="gameMobilePad" aria-label="Controles do jogo para celular">
+            <div class="gamePadLeft">
+              <button class="gameTouchBtn" id="btnMoveLeft" type="button">⬅️</button>
+            </div>
+            <div class="gamePadCenter">
+              <button class="gameTouchBtn shoot" id="btnShoot" type="button">🚀 TIRO</button>
+            </div>
+            <div class="gamePadRight">
+              <button class="gameTouchBtn" id="btnMoveRight" type="button">➡️</button>
+            </div>
+          </div>
+
+          <div class="gameLegend">No celular, segure ⬅️ ou ➡️ para mover. Toque em 🚀 TIRO para disparar.</div>
+
+          <div class="controls">
+            <button class="ctrlBtn" onclick="speakPT(narrations.a9)">🔊 Ouvir</button>
+            <button class="ctrlBtn" onclick="startGame()">▶️ Jogar</button>
+            <button class="ctrlBtn" onclick="restartGame()">🔁 Reiniciar</button>
+            <button class="ctrlBtn" onclick="checkGameWin()">✅ Conferir</button>
+            <span class="okBadge" id="a9ok">OK — concluído</span>
+          </div>
+
+          <div class="warn" id="a9msg" style="display:block;">
+            Alcance <b>50 pontos</b>. Palavra positiva acertada = <b>+5</b>. Palavra negativa acertada = <b>-5</b> e conta erro. Se errar <b>3 vezes</b>, o jogo reinicia.
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</div><!-- /wrap -->
+
+<!-- =========================================================
+     CERTIFICADO
+========================================================= -->
+<div class="overlay" id="certOverlay">
+  <div id="certCard">
+    <div id="certInner">
+      <div id="certTitle">🏅 Certificado de Conclusão</div>
+      <div id="certSub">Projeto de Vida (AEE) — Aula 8: Estratégias para aprender melhor</div>
+
+      <div id="certName">Aluno(a): <span id="certStudent">—</span></div>
+
+      <div id="certMeta">
+        Turma: <b><span id="certClass">—</span></b> &nbsp;•&nbsp;
+        Escola: <b><span id="certSchool">—</span></b><br>
+        Concluiu todas as atividades interativas da Aula 8 (45 min).<br>
+        Data: <b><span id="certDate">—</span></b>
+      </div>
+
+      <div id="certStamp">
+        <div class="sig">Professor(a) / Responsável</div>
+        <div class="sig">Coordenação</div>
+      </div>
+
+      <div id="certBtns">
+        <button class="certBtn" onclick="window.print()">🖨️ Imprimir / Salvar PDF</button>
+        <button class="certBtn" onclick="closeCert()">Fechar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   ESTADO
+========================================================= */
+const state = {
+  student:{ name:"", turma:"", escola:"" },
+  done:{ a1:false, a2:false, a3:false, a4:false, a5:false, a6:false, a7:false, a8:false, a9:false }
+};
+
+/* =========================================================
+   NARRAÇÕES
+========================================================= */
+const narrations = {
+  global: "Olá! Esta é a aula 8. Hoje você vai aprender estratégias para aprender melhor: revisão curta, prática, explicação com suas palavras e pausas. Faça com calma. Não é prova.",
+  a1: "Atividade 1: marque quatro coisas que te ajudam a aprender e depois escreva uma frase curta.",
+  a2: "Atividade 2: flashcards. Escolha um cartão, veja a resposta e depois escreva um flashcard seu.",
+  a3: "Atividade 3: monte um ciclo de estudo com tempo curto, pausa e uma tarefa simples.",
+  a4: "Atividade 4: simulação. Escolha o que você faria primeiro quando travar na prova.",
+  a5: "Atividade 5: explique um assunto com suas palavras em duas a quatro linhas.",
+  a6: "Atividade 6: escolha dois erros comuns e escreva duas soluções simples para evitar.",
+  a7: "Atividade 7: selecione três hábitos de estudo para esta semana e escreva uma frase.",
+  a8: "Atividade 8: monte um plano de sete dias com dia e horário, como vai estudar e como vai revisar.",
+  a9: "Atividade 9: minigame final falange. Só palavras boas descem. Mova a nave com as setas, atire com espaço, faça pontos acertando as estratégias e não deixe três palavras passarem."
+};
+
+/* =========================================================
+   ENTRADA
+========================================================= */
+const inName   = document.getElementById("inName");
+const inClass  = document.getElementById("inClass");
+const inSchool = document.getElementById("inSchool");
+const btnEnter = document.getElementById("btnEnter");
+
+[inName,inClass,inSchool].forEach(el=>{
+  el.addEventListener("input", ()=>{
+    btnEnter.disabled = !(inName.value.trim() && inClass.value.trim() && inSchool.value.trim());
+  });
+});
+
+function demoFill(){
+  inName.value = "Aluno(a) Exemplo";
+  inClass.value = "2ª Série A";
+  inSchool.value = "Escola Estadual Exemplo";
+  btnEnter.disabled = false;
+}
+function enterLesson(){
+  state.student.name   = inName.value.trim();
+  state.student.turma  = inClass.value.trim();
+  state.student.escola = inSchool.value.trim();
+
+  document.getElementById("uiName").textContent = state.student.name;
+  document.getElementById("uiClass").textContent = state.student.turma;
+  document.getElementById("uiSchool").textContent = state.student.escola;
+
+  document.getElementById("startOverlay").style.display = "none";
+  document.getElementById("wrap").style.display = "flex";
+
+  speakPT(narrations.global);
+}
+
+/* =========================================================
+   NARRADOR
+========================================================= */
+function speakPT(text){
+  try{
+    if(!("speechSynthesis" in window)) return;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "pt-BR";
+    u.rate = 0.95;
+    u.pitch = 1.0;
+    window.speechSynthesis.speak(u);
+  }catch(e){ console.log(e); }
+}
+
+/* =========================================================
+   A1 — CHECKS
+========================================================= */
+const LEARN = [
+  "👀 Ver exemplo resolvido",
+  "🧩 Fazer exercício (prática)",
+  "🗣️ Explicar com minhas palavras",
+  "📝 Fazer resumo curto",
+  "🎧 Ouvir alguém explicando",
+  "🧠 Fazer perguntas para mim",
+  "📌 Revisar em 24h",
+  "⏱️ Estudar em blocos curtos"
+];
+
+(function buildChecks(){
+  const box = document.getElementById("learnChecks");
+  box.innerHTML = LEARN.map((t,i)=>`
+    <div class="checkItem">
+      <input id="lc_${i}" type="checkbox">
+      <label for="lc_${i}" class="small"><b>${t}</b></label>
+    </div>
+  `).join("");
+})();
+
+function countChecked(prefix, n){
+  let c=0;
+  for(let i=0;i<n;i++){
+    const el = document.getElementById(prefix+i);
+    if(el && el.checked) c++;
+  }
+  return c;
+}
+
+/* =========================================================
+   A2 — FLASHCARDS
+========================================================= */
+const FLASH = [
+  {q:"O que é revisão?", a:"Voltar ao conteúdo em pouco tempo (ex.: 24h) para fixar melhor."},
+  {q:"O que é prática?", a:"Fazer exercícios e aplicar o que estudou (não só ler)."},
+  {q:"Por que explicar ajuda?", a:"Porque obriga seu cérebro a organizar e entender de verdade."},
+  {q:"O que é pausa?", a:"Um descanso curto para recuperar atenção e continuar melhor."}
+];
+
+let currentFlash = -1;
+let flashVisible = false;
+
+(function buildFlashBtns(){
+  const box = document.getElementById("flashBtns");
+  box.innerHTML = FLASH.map((_, i)=>`
+    <button class="flashBtn" id="fb_${i}" onclick="selectFlash(${i})">📇 ${i+1}</button>
+  `).join("");
+})();
+
+function selectFlash(i){
+  currentFlash = i;
+  flashVisible = false;
+
+  document.querySelectorAll(".flashBtn").forEach(b=>b.classList.remove("on"));
+  document.getElementById("fb_"+i).classList.add("on");
+
+  document.getElementById("flashQ").textContent = "❓ " + FLASH[i].q;
+  document.getElementById("flashA").style.display = "none";
+  document.getElementById("flashA").textContent = "✅ " + FLASH[i].a;
+}
+
+function toggleFlash(){
+  if(currentFlash < 0) return;
+  flashVisible = !flashVisible;
+  document.getElementById("flashA").style.display = flashVisible ? "block" : "none";
+}
+
+/* =========================================================
+   A4 — SIMULAÇÃO
+========================================================= */
+function pickSim(btn, idx){
+  const box = btn.closest("[data-sim]");
+  if(!box) return;
+  box.querySelectorAll(".pickBtn").forEach(b=>b.classList.remove("on"));
+  btn.classList.add("on");
+  box.dataset.pick = "1";
+
+  const txt = btn.textContent;
+  const res =
+    txt.includes("Respirar") ? "✅ Boa! Isso acalma e ajuda a entender a questão." :
+    txt.includes("Pular") ? "✅ Boa! Pular e voltar depois reduz ansiedade." :
+    "⚠️ Pode atrapalhar. Melhor tentar uma estratégia antes.";
+  document.getElementById("simRes0").textContent = res;
+}
+
+/* =========================================================
+   A7 — HÁBITOS (PILLS)
+========================================================= */
+const HABITS = [
+  "⏱️ 15 min por dia",
+  "📌 Revisar em 24h",
+  "📇 Flashcards 2x/semana",
+  "📵 Celular longe",
+  "📝 Resumo de 5 linhas",
+  "🧩 5 exercícios",
+  "🗣️ Explicar pra alguém",
+  "✅ Checklist do dia"
+];
+
+(function buildHabits(){
+  const box = document.getElementById("habitGrid");
+  box.innerHTML = HABITS.map((t,i)=>`
+    <div class="habitPill" data-i="${i}" onclick="toggleHabit(this)">${t}</div>
+  `).join("");
+})();
+
+function toggleHabit(el){
+  el.classList.toggle("on");
+  const on = document.querySelectorAll("#habitGrid .habitPill.on");
+  if(on.length > 3){
+    el.classList.remove("on");
+  }
+}
+
+
+/* =========================================================
+   A9 — MINIGAME NAVE
+========================================================= */
+let gameCanvas = null;
+let gameCtx = null;
+let gameAnim = null;
+let gameRunning = false;
+let gameWon = false;
+let gameOverTimeout = null;
+let playerX = 190;
+let bullets = [];
+let enemies = [];
+let particles = [];
+let score = 0;
+let misses = 0;
+let combo = 0;
+let lastEnemyAt = 0;
+let lastTs = 0;
+let moveSpeed = 4.8;
+let lastShotAt = 0;
+let keys = { left:false, right:false };
+const GAME_TARGET = 50;
+const GAME_POSITIVE_WORDS = ["Revisão","Prática","Pausa","Explicar","Organização","Resumo","Constância","Perguntas","Planejamento","Atenção"];
+const GAME_NEGATIVE_WORDS = ["Distração","Preguiça","Celular","Desistir","Bagunça","Pressa","Decorar","Cópia","Véspera","Atraso"];
+
+function ensureGame(){
+  if(gameCanvas) return;
+  gameCanvas = document.getElementById("gameCanvas");
+  if(!gameCanvas) return;
+  gameCtx = gameCanvas.getContext("2d");
+  document.getElementById("gameTarget").textContent = String(GAME_TARGET);
+  document.addEventListener("keydown", onGameKeyDown, {passive:false});
+  document.addEventListener("keyup", onGameKeyUp, {passive:false});
+  bindTouchControls();
+  updateHud();
+  drawStartScreen();
+}
+
+function bindTouchControls(){
+  const left = document.getElementById("btnMoveLeft");
+  const right = document.getElementById("btnMoveRight");
+  const shoot = document.getElementById("btnShoot");
+  if(!left || left.dataset.bound === "1") return;
+
+  const startLeft = (e)=>{ if(e) e.preventDefault(); keys.left = true; };
+  const endLeft = (e)=>{ if(e) e.preventDefault(); keys.left = false; };
+  const startRight = (e)=>{ if(e) e.preventDefault(); keys.right = true; };
+  const endRight = (e)=>{ if(e) e.preventDefault(); keys.right = false; };
+  const fire = (e)=>{ if(e) e.preventDefault(); if(gameRunning) fireBullet(); };
+
+  ["pointerdown","touchstart","mousedown"].forEach(evt=> left.addEventListener(evt, startLeft, {passive:false}));
+  ["pointerup","pointercancel","touchend","touchcancel","mouseup","mouseleave"].forEach(evt=> left.addEventListener(evt, endLeft, {passive:false}));
+
+  ["pointerdown","touchstart","mousedown"].forEach(evt=> right.addEventListener(evt, startRight, {passive:false}));
+  ["pointerup","pointercancel","touchend","touchcancel","mouseup","mouseleave"].forEach(evt=> right.addEventListener(evt, endRight, {passive:false}));
+
+  ["click","pointerdown","touchstart"].forEach(evt=> shoot.addEventListener(evt, fire, {passive:false}));
+  left.dataset.bound = "1";
+}
+
+function onGameKeyDown(e){
+  if(!gameCanvas) return;
+  if(e.key === "ArrowLeft"){
+    keys.left = true;
+    if(gameRunning) e.preventDefault();
+  }
+  if(e.key === "ArrowRight"){
+    keys.right = true;
+    if(gameRunning) e.preventDefault();
+  }
+  if(e.code === "Space" && gameRunning){
+    e.preventDefault();
+    fireBullet();
+  }
+}
+
+function onGameKeyUp(e){
+  if(e.key === "ArrowLeft") keys.left = false;
+  if(e.key === "ArrowRight") keys.right = false;
+}
+
+function updateHud(){
+  const s = document.getElementById("gameScore");
+  const m = document.getElementById("gameMisses");
+  const c = document.getElementById("gameCombo");
+  if(s) s.textContent = String(score);
+  if(m) m.textContent = `${misses}/3`;
+  if(c) c.textContent = String(combo);
+}
+
+function setGameStatus(msg){
+  const el = document.getElementById("gameStatus");
+  if(el) el.innerHTML = msg;
+}
+
+function beep(freq=440, duration=0.06, type='square', volume=0.03){
+  try{
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if(!Ctx) return;
+    if(!window.__falangeAudio) window.__falangeAudio = new Ctx();
+    const ctx = window.__falangeAudio;
+    if(ctx.state === 'suspended') ctx.resume();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = type;
+    osc.frequency.value = freq;
+    gain.gain.value = volume;
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + duration);
+    osc.stop(ctx.currentTime + duration);
+  }catch(e){}
+}
+
+function drawStars(){
+  for(let i=0;i<34;i++){
+    const x = (i * 37) % gameCanvas.width;
+    const y = ((i * 53) + Math.floor(lastTs/18)) % gameCanvas.height;
+    gameCtx.fillStyle = i % 3 === 0 ? "rgba(255,255,255,.85)" : "rgba(255,255,255,.35)";
+    gameCtx.fillRect(x, y, 2, 2);
+  }
+}
+
+function drawPlayer(){
+  const baseY = gameCanvas.height - 18;
+  gameCtx.fillStyle = "#dfe8ff";
+  gameCtx.beginPath();
+  gameCtx.moveTo(playerX + 20, baseY - 24);
+  gameCtx.lineTo(playerX + 42, baseY + 8);
+  gameCtx.lineTo(playerX + 28, baseY + 4);
+  gameCtx.lineTo(playerX + 20, baseY - 2);
+  gameCtx.lineTo(playerX + 12, baseY + 4);
+  gameCtx.lineTo(playerX - 2, baseY + 8);
+  gameCtx.closePath();
+  gameCtx.fill();
+  gameCtx.fillStyle = "#64d2ff";
+  gameCtx.fillRect(playerX + 16, baseY - 8, 8, 10);
+  gameCtx.fillStyle = "#ffd08a";
+  gameCtx.fillRect(playerX + 17, baseY + 10, 6, 8);
+}
+
+function drawStartScreen(){
+  if(!gameCtx || !gameCanvas) return;
+  gameCtx.clearRect(0,0,gameCanvas.width,gameCanvas.height);
+  drawStars();
+  drawPlayer();
+  gameCtx.fillStyle = "rgba(255,255,255,.96)";
+  gameCtx.font = "bold 20px Arial";
+  gameCtx.textAlign = "center";
+  gameCtx.fillText("MINIGAME FINAL FALANGE", gameCanvas.width/2, 68);
+  gameCtx.font = "bold 15px Arial";
+  gameCtx.fillText("Acerte palavras positivas e evite as negativas", gameCanvas.width/2, 102);
+  gameCtx.font = "bold 14px Arial";
+  gameCtx.fillText("Setas / botões = mover | Espaço / botão = tiro", gameCanvas.width/2, 132);
+  gameCtx.fillText("Meta: 50 pontos | 3 erros = reinício", gameCanvas.width/2, 158);
+  gameCtx.textAlign = "start";
+}
+
+function resetGameState(){
+  score = 0;
+  misses = 0;
+  combo = 0;
+  playerX = (gameCanvas.width/2) - 20;
+  bullets = [];
+  enemies = [];
+  particles = [];
+  lastEnemyAt = 0;
+  lastTs = 0;
+  lastShotAt = 0;
+  gameWon = false;
+  keys.left = false;
+  keys.right = false;
+  updateHud();
+  state.done.a9 = false;
+  document.getElementById("a9ok").style.display = "none";
+}
+
+function startGame(){
+  ensureGame();
+  if(!gameCanvas || !gameCtx) return;
+  if(gameOverTimeout){ clearTimeout(gameOverTimeout); gameOverTimeout = null; }
+  resetGameState();
+  gameRunning = true;
+  setGameStatus("🎮 Jogo iniciado! Acerte as positivas e fuja das negativas.");
+  document.getElementById("a9msg").style.display = "block";
+  document.getElementById("a9msg").innerHTML = 'Alcance <b>50 pontos</b>. Positiva = <b>+5</b>. Negativa = <b>-5</b> e erro. Se errar <b>3 vezes</b>, reinicia.';
+  if(gameAnim) cancelAnimationFrame(gameAnim);
+  gameLoop(0);
+}
+
+function restartGame(){
+  if(!gameCanvas) ensureGame();
+  startGame();
+}
+
+function fireBullet(){
+  const now = performance.now();
+  if(now - lastShotAt < 240) return;
+  lastShotAt = now;
+  bullets.push({ x: playerX + 19, y: gameCanvas.height - 50, w:4, h:12, speed:8.5 });
+  beep(520, 0.03, 'square', 0.02);
+}
+
+function randomWordPack(){
+  const isPositive = Math.random() > 0.42;
+  const source = isPositive ? GAME_POSITIVE_WORDS : GAME_NEGATIVE_WORDS;
+  return {
+    text: source[Math.floor(Math.random() * source.length)],
+    positive: isPositive
+  };
+}
+
+function spawnEnemy(ts){
+  const interval = Math.max(420, 930 - Math.min(score, 40) * 6);
+  if(ts - lastEnemyAt < interval) return;
+  lastEnemyAt = ts;
+  const pack = randomWordPack();
+  const x = 16 + Math.random() * (gameCanvas.width - 132);
+  const speed = 0.9 + Math.random() * 0.55 + (Math.min(score, 50) * 0.01);
+  enemies.push({
+    x,
+    y:-20,
+    text: pack.text,
+    positive: pack.positive,
+    speed,
+    width: Math.max(72, pack.text.length * 10),
+    counted:false,
+    hit:false
+  });
+}
+
+function createExplosion(x, y, color='rgba(255,208,138,1)'){
+  for(let i=0;i<14;i++){
+    particles.push({
+      x, y,
+      dx:(Math.random()-0.5)*3.8,
+      dy:(Math.random()-0.5)*3.8,
+      life:18 + Math.random()*10,
+      size:2 + Math.random()*2.5,
+      color
+    });
+  }
+}
+
+function drawParticles(){
+  particles.forEach(p=>{
+    p.x += p.dx;
+    p.y += p.dy;
+    p.life -= 1;
+    gameCtx.fillStyle = p.color.replace(',1)', `,${Math.max(0,p.life/28)})`);
+    gameCtx.fillRect(p.x, p.y, p.size, p.size);
+  });
+  particles = particles.filter(p=>p.life>0);
+}
+
+function drawEnemies(){
+  enemies.forEach(e => {
+    e.y += e.speed;
+    gameCtx.fillStyle = "#f8fbff";
+    gameCtx.font = "bold 16px Arial";
+    gameCtx.fillText(e.text, e.x, e.y);
+    gameCtx.strokeStyle = "rgba(255,255,255,.26)";
+    gameCtx.strokeRect(e.x - 5, e.y - 16, e.width, 22);
+  });
+}
+
+function drawBullets(){
+  bullets = bullets.filter(b => b.y > -20);
+  bullets.forEach(b => {
+    b.y -= b.speed;
+    gameCtx.fillStyle = "#ffd08a";
+    gameCtx.fillRect(b.x, b.y, b.w, b.h);
+  });
+}
+
+function drawHudInsideCanvas(){
+  gameCtx.fillStyle = "rgba(255,255,255,.95)";
+  gameCtx.font = "bold 13px Arial";
+  gameCtx.fillText(`Pontos: ${score}`, 12, 20);
+  gameCtx.fillText(`Erros: ${misses}/3`, 12, 38);
+  gameCtx.fillText(`Combo: ${combo}`, 12, 56);
+}
+
+function showCanvasMessage(title, sub){
+  gameCtx.fillStyle = "rgba(0,0,0,.55)";
+  gameCtx.fillRect(24, 92, gameCanvas.width - 48, 116);
+  gameCtx.fillStyle = "#fff";
+  gameCtx.textAlign = "center";
+  gameCtx.font = "bold 22px Arial";
+  gameCtx.fillText(title, gameCanvas.width/2, 136);
+  gameCtx.font = "bold 14px Arial";
+  gameCtx.fillText(sub, gameCanvas.width/2, 168);
+  gameCtx.textAlign = "start";
+}
+
+function winGame(){
+  gameRunning = false;
+  gameWon = true;
+  beep(620,0.06,'triangle',0.03);
+  setOk("a9", true);
+  setGameStatus("🏆 Vitória! Você bateu 50 pontos.");
+  drawFrame();
+  showCanvasMessage("VITÓRIA!", "Você alcançou 50 pontos.");
+}
+
+function registerError(message){
+  misses += 1;
+  combo = 0;
+  updateHud();
+  beep(180,0.08,'sawtooth',0.03);
+  setGameStatus(message + ` Erros: ${misses}/3.`);
+  if(misses >= 3){
+    gameRunning = false;
+    drawFrame();
+    showCanvasMessage("GAME OVER", "3 erros. Reiniciando...");
+    setGameStatus("❌ 3 erros. Reiniciando o jogo...");
+    gameOverTimeout = setTimeout(()=>{ startGame(); }, 1200);
+  }
+}
+
+function drawFrame(){
+  gameCtx.clearRect(0,0,gameCanvas.width,gameCanvas.height);
+  drawStars();
+  drawPlayer();
+  drawBullets();
+  drawEnemies();
+  drawParticles();
+  drawHudInsideCanvas();
+  gameCtx.fillStyle = "rgba(255,255,255,.92)";
+  gameCtx.font = "bold 13px Arial";
+  gameCtx.fillText("← → mover | ESPAÇO atirar", 140, 20);
+}
+
+function gameLoop(ts){
+  if(!gameRunning) return;
+  lastTs = ts;
+  spawnEnemy(ts);
+
+  if(keys.left) playerX -= moveSpeed;
+  if(keys.right) playerX += moveSpeed;
+  playerX = Math.max(8, Math.min(gameCanvas.width - 48, playerX));
+
+  drawFrame();
+
+  bullets.forEach(b => {
+    enemies.forEach(e => {
+      const hitX = b.x >= e.x - 4 && b.x <= (e.x + e.width);
+      const hitY = b.y <= e.y && b.y >= (e.y - 18);
+      if(hitX && hitY && !e.hit){
+        e.hit = true;
+        b.y = -50;
+        if(e.positive){
+          score += 5;
+          combo += 1;
+          createExplosion(e.x + (e.width/2), e.y - 8, 'rgba(124,255,178,1)');
+          updateHud();
+          setGameStatus(`✅ Boa! "${e.text}" vale +5.`);
+          beep(820,0.05,'triangle',0.03);
+        }else{
+          score = Math.max(0, score - 5);
+          createExplosion(e.x + (e.width/2), e.y - 8, 'rgba(255,139,127,1)');
+          updateHud();
+          registerError(`❌ "${e.text}" era negativa. Você perdeu 5 pontos.`);
+        }
+      }
+    });
+  });
+  enemies = enemies.filter(e => !e.hit);
+
+  const survivors = [];
+  enemies.forEach(e=>{
+    if(e.y >= gameCanvas.height - 18){
+      if(e.positive){
+        registerError(`⚠️ Você deixou cair a palavra positiva "${e.text}".`);
+      }
+    } else {
+      survivors.push(e);
+    }
+  });
+  enemies = survivors;
+
+  if(score >= GAME_TARGET){
+    winGame();
+    return;
+  }
+
+  if(gameRunning) gameAnim = requestAnimationFrame(gameLoop);
+}
+
+function checkGameWin(){
+  const ok = score >= GAME_TARGET || gameWon;
+  setOk("a9", ok);
+  if(ok){
+    gameRunning = false;
+    setGameStatus("🏆 Vitória confirmada. Atividade concluída.");
+    document.getElementById("a9msg").style.display = "none";
+  }else{
+    document.getElementById("a9msg").style.display = "block";
+    document.getElementById("a9msg").innerHTML = 'Você precisa alcançar <b>' + GAME_TARGET + '</b> pontos. Pontuação atual: <b>' + score + '</b>.';
+    setGameStatus("Continue jogando até bater 50 pontos.");
+  }
+}
+
+/* =========================================================
+   CHECKERS / OK
+========================================================= */
+function setOk(a, ok){
+  document.getElementById(a+"ok").style.display = ok ? "inline-block" : "none";
+  document.getElementById(a+"msg").style.display = ok ? "none" : "block";
+  state.done[a] = ok;
+  refreshProgress();
+}
+
+function checkA1(){
+  const c = countChecked("lc_", LEARN.length);
+  const line = document.getElementById("a1line").value.trim();
+  setOk("a1", (c>=4 && line.length>=2));
+}
+
+function checkA2(){
+  const ok = (currentFlash>=0 &&
+              document.getElementById("myQ").value.trim().length>=2 &&
+              document.getElementById("myA").value.trim().length>=2);
+  setOk("a2", ok);
+}
+
+function checkA3(){
+  const a = document.getElementById("tStudy").value.trim();
+  const b = document.getElementById("tBreak").value.trim();
+  const c = document.getElementById("pomTask").value.trim();
+  setOk("a3", (!!a && !!b && c.length>=2));
+}
+
+function checkA4(){
+  const picked = document.querySelector('[data-sim="0"]').dataset.pick;
+  setOk("a4", (picked === "1"));
+}
+
+function checkA5(){
+  const t = document.getElementById("teachTopic").value.trim();
+  const x = document.getElementById("teachText").value.trim();
+  setOk("a5", (t.length>=2 && x.length>=10));
+}
+
+function checkA6(){
+  const e1 = document.getElementById("err1").value.trim();
+  const e2 = document.getElementById("err2").value.trim();
+  const f1 = document.getElementById("fix1").value.trim();
+  const f2 = document.getElementById("fix2").value.trim();
+  setOk("a6", (!!e1 && !!e2 && f1.length>=2 && f2.length>=2));
+}
+
+function checkA7(){
+  const n = document.querySelectorAll("#habitGrid .habitPill.on").length;
+  const line = document.getElementById("habitLine").value.trim();
+  setOk("a7", (n===3 && line.length>=2));
+}
+
+function checkA8(){
+  const a = document.getElementById("pDay").value.trim();
+  const b = document.getElementById("pHow").value.trim();
+  const c = document.getElementById("pRev").value.trim();
+  setOk("a8", (a.length>=2 && b.length>=2 && c.length>=2));
+}
+
+/* =========================================================
+   PROGRESSO + CERTIFICADO
+========================================================= */
+function refreshProgress(){
+  const total = Object.keys(state.done).length;
+  const done  = Object.values(state.done).filter(Boolean).length;
+  const pct   = Math.round((done/total)*100);
+
+  document.getElementById("uiProg").textContent = pct + "%";
+  document.getElementById("progFill").style.width = pct + "%";
+
+  const unlocked = (done === total);
+  document.getElementById("btnCert").disabled  = !unlocked;
+  document.getElementById("btnCert2").disabled = !unlocked;
+
+  const hint = document.getElementById("certHint");
+  if(unlocked){
+    hint.innerHTML = "✅ Liberado! Clique em <b>🏅 Abrir certificado</b>.";
+    speakPT("Parabéns! Você concluiu a aula 8. O certificado está liberado.");
+  }else{
+    hint.innerHTML = "🔒 Certificado bloqueado: conclua A1–A8.";
+  }
+}
+
+/* =========================================================
+   CERTIFICADO
+========================================================= */
+function openCert(){
+  document.getElementById("certStudent").textContent = state.student.name || "—";
+  document.getElementById("certClass").textContent   = state.student.turma || "—";
+  document.getElementById("certSchool").textContent  = state.student.escola || "—";
+
+  const d = new Date();
+  const dd = String(d.getDate()).padStart(2,"0");
+  const mm = String(d.getMonth()+1).padStart(2,"0");
+  const yyyy = d.getFullYear();
+  document.getElementById("certDate").textContent = `${dd}/${mm}/${yyyy}`;
+
+  document.getElementById("certOverlay").style.display = "flex";
+}
+function closeCert(){
+  document.getElementById("certOverlay").style.display = "none";
+}
+
+/* UTIL */
+function scrollToTop(){ window.scrollTo({top:0, behavior:"smooth"}); }
+function toggleLowVision(){
+  document.body.classList.toggle("lowVision");
+}
+</script>
+
+</body>
+</html>
